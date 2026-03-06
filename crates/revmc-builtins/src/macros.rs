@@ -86,7 +86,7 @@ macro_rules! try_into_usize {
     ($x:expr) => {
         match $x.to_u256().as_limbs() {
             x => {
-                if (x[0] > usize::MAX as u64) | (x[1] != 0) | (x[2] != 0) | (x[3] != 0) {
+                if (x[0] > usize::MAX as u64) || (x[1] != 0) || (x[2] != 0) || (x[3] != 0) {
                     return InstructionResult::InvalidOperandOOG;
                 }
                 x[0] as usize

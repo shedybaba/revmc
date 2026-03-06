@@ -41,13 +41,13 @@ pub const fn warm_cold_cost(is_cold: bool) -> u64 {
 }
 
 /// Returns warm/cold cost with delegation support.
+///
+/// `state.is_cold` is the cold/warm status of the primary account access.
+/// `state.data` is the cold/warm status of the EIP-7702 delegate target account access.
+/// Both access costs are charged when the account has a delegation designator.
 #[inline]
 pub fn warm_cold_cost_with_delegation(state: StateLoad<bool>) -> u64 {
-    if state.is_cold {
-        COLD_ACCOUNT_ACCESS_COST
-    } else {
-        WARM_STORAGE_READ_COST
-    }
+    warm_cold_cost(state.is_cold) + warm_cold_cost(state.data)
 }
 
 /// Calculate EXTCODECOPY gas cost.
